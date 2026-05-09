@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Bosco Matric Hr. Sec. School — Excellence in Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #162040;
+    --navy-light: #1e2f5a;
+    --gold: #c9a84c;
+    --gold-light: #e8c96e;
+    --gold-pale: #f5e9c8;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --text-dark: #0a1628;
+    --text-mid: #3a4a6b;
+    --text-muted: #6b7a99;
+    --border: #e2ddd0;
+    --success: #1a7a4a;
+    --accent-blue: #2563eb;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 2rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Playfair Display', serif;
+    color: var(--white); font-size: 1.25rem; font-weight: 700;
+    text-decoration: none;
+  }
+  .nav-logo .crest {
+    width: 36px; height: 36px; background: var(--gold);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 900; color: var(--navy);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    padding: 8px 20px; border-radius: 6px;
+    font-weight: 600; font-size: 0.88rem; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    padding: 100px 2rem 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(37,99,235,0.08) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light); padding: 6px 16px; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--white); margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.8;
+    color: rgba(255,255,255,0.65); margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 14px 32px; border-radius: 8px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85);
+    padding: 14px 32px; border-radius: 8px;
+    font-weight: 500; font-size: 0.95rem; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  /* hero stats */
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .stat-item { border-left: 2px solid rgba(201,168,76,0.3); padding-left: 1rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold);
+  }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* hero visual */
+  .hero-visual { position: relative; }
+  .school-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px; padding: 2.5rem;
+    backdrop-filter: blur(10px);
+  }
+  .school-card-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 2rem;
+    padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .school-avatar {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), #8b6914);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: white;
+  }
+  .school-info h4 { color: white; font-size: 1rem; font-weight: 600; }
+  .school-info p { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 2px; }
+  .school-metric {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .school-metric:last-child { border-bottom: none; }
+  .school-metric-label { font-size: 0.85rem; color: rgba(255,255,255,0.55); }
+  .school-metric-val { font-size: 0.9rem; font-weight: 600; color: var(--gold-light); }
+  .metric-bar {
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 2px; margin-top: 6px; overflow: hidden;
+  }
+  .metric-fill {
+    height: 100%; background: var(--gold); border-radius: 2px;
+    animation: fillBar 1.5s ease-out forwards;
+  }
+  @keyframes fillBar { from{width:0} }
+
+  /* card integrated badges */
+  .status-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2);
+    color: #4ade80; padding: 4px 10px; border-radius: 100px;
+    font-size: 0.72rem; font-weight: 600; margin-left: auto;
+  }
+  .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+  
+  .card-announcement {
+    margin-top: 1.5rem; padding-top: 1.25rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 10px;
+    color: var(--gold-light); font-size: 0.8rem; font-weight: 500;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    background: var(--gold-pale); color: #7a5c1a;
+    padding: 5px 14px; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--navy); margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1.05rem; color: var(--text-muted);
+    line-height: 1.8; max-width: 580px;
+  }
+
+  /* ── PLANS SECTION ── */
+  .plans-section { background: var(--white); }
+  .plans-header { text-align: center; margin-bottom: 4rem; }
+  .plans-header .section-desc { margin: 0 auto; }
+  .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+  .plan-card {
+    border-radius: 20px; overflow: hidden;
+    border: 1.5px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: var(--white);
+    display: flex; flex-direction: column;
+  }
+  .plan-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(10,22,40,0.1); }
+  .plan-card.featured {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.1);
+    transform: translateY(-8px);
+  }
+  .plan-card.featured:hover { transform: translateY(-14px); }
+
+  .plan-header { padding: 2rem 2rem 1.5rem; position: relative; }
+  .plan-card:nth-child(1) .plan-header { background: #f0f4ff; }
+  .plan-card:nth-child(2) .plan-header { background: var(--navy); }
+  .plan-card:nth-child(3) .plan-header { background: linear-gradient(135deg, #0a1628, #1e2f5a); }
+
+  .plan-badge {
+    display: inline-block; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px; margin-bottom: 1rem;
+  }
+  .plan-card:nth-child(1) .plan-badge { background: rgba(37,99,235,0.12); color: #2563eb; }
+  .plan-card:nth-child(2) .plan-badge { background: var(--gold); color: var(--navy); }
+  .plan-card:nth-child(3) .plan-badge { background: rgba(201,168,76,0.2); color: var(--gold-light); }
+
+  .plan-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .plan-card:nth-child(1) .plan-name { color: var(--navy); }
+  .plan-card:nth-child(2) .plan-name { color: var(--white); }
+  .plan-card:nth-child(3) .plan-name { color: var(--white); }
+
+  .plan-tagline { font-size: 0.85rem; line-height: 1.5; }
+  .plan-card:nth-child(1) .plan-tagline { color: var(--text-muted); }
+  .plan-card:nth-child(2) .plan-tagline { color: rgba(255,255,255,0.65); }
+  .plan-card:nth-child(3) .plan-tagline { color: rgba(255,255,255,0.55); }
+
+  .plan-features { padding: 1.5rem 2rem; flex: 1; }
+  .feature-item {
+    display: flex; gap: 12px; margin-bottom: 1.4rem;
+    padding-bottom: 1.4rem; border-bottom: 1px solid var(--border);
+  }
+  .feature-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .feature-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1rem; margin-top: 2px;
+  }
+  .plan-card:nth-child(1) .feature-icon { background: #e8f0ff; }
+  .plan-card:nth-child(2) .feature-icon { background: rgba(201,168,76,0.12); }
+  .plan-card:nth-child(3) .feature-icon { background: rgba(201,168,76,0.1); }
+
+  .feature-content h5 { font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.35rem; }
+  .feature-content p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+
+  .plan-footer { padding: 1.5rem 2rem 2rem; border-top: 1px solid var(--border); }
+  .btn-plan {
+    display: block; text-align: center; padding: 13px;
+    border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .plan-card:nth-child(1) .btn-plan { background: #e8f0ff; color: #2563eb; border: 1.5px solid #bfcfff; }
+  .plan-card:nth-child(1) .btn-plan:hover { background: #2563eb; color: white; }
+  .plan-card:nth-child(2) .btn-plan { background: var(--gold); color: var(--navy); }
+  .plan-card:nth-child(2) .btn-plan:hover { background: var(--gold-light); }
+  .plan-card:nth-child(3) .btn-plan { background: var(--navy); color: var(--gold-light); border: 1.5px solid rgba(201,168,76,0.3); }
+  .plan-card:nth-child(3) .btn-plan:hover { background: var(--navy-light); }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .about-card { background: var(--white); border-radius: 16px; padding: 1.5rem; border: 1px solid var(--border); transition: transform 0.2s; }
+  .about-card:hover { transform: translateY(-3px); }
+  .about-card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1rem; }
+  .about-card:nth-child(1) .about-card-icon { background: #fff3cd; }
+  .about-card:nth-child(2) .about-card-icon { background: #d4edda; }
+  .about-card:nth-child(3) .about-card-icon { background: #cce5ff; }
+  .about-card:nth-child(4) .about-card-icon { background: #f8d7da; }
+  .about-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+  .about-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+  .values-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .value-item { display: flex; gap: 1rem; align-items: flex-start; background: white; padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border); }
+  .value-num { width: 32px; height: 32px; border-radius: 8px; background: var(--navy); color: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; flex-shrink: 0; }
+  .value-item h5 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
+  .value-item p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--navy); }
+  .gallery-section .section-title { color: var(--white); }
+  .gallery-section .section-tag { background: rgba(201,168,76,0.15); color: var(--gold-light); }
+  .gallery-section .section-desc { color: rgba(255,255,255,0.5); }
+  .gallery-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 200px 200px; gap: 1rem; }
+  .gallery-item { border-radius: 12px; overflow: hidden; position: relative; background: var(--navy-light); border: 1px solid rgba(201,168,76,0.15); cursor: pointer; transition: transform 0.3s; }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+  .gallery-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .gallery-icon { font-size: 2rem; }
+  .gallery-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); font-weight: 500; }
+  .gallery-overlay { position: absolute; inset: 0; background: rgba(10,22,40,0.75); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+  .gallery-overlay span { color: var(--gold-light); font-size: 0.85rem; font-weight: 600; border: 1.5px solid rgba(201,168,76,0.4); padding: 8px 20px; border-radius: 100px; }
+
+  /* ── TEACHERS ── */
+  .teachers-section { background: var(--white); }
+  .teachers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .teacher-card { text-align: center; padding: 1.5rem 1rem; border-radius: 16px; border: 1px solid var(--border); transition: all 0.2s; }
+  .teacher-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,22,40,0.08); border-color: var(--gold); }
+  .teacher-avatar { width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: white; }
+  .teacher-name { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
+  .teacher-subject { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .teacher-exp { display: inline-block; background: var(--gold-pale); color: #7a5c1a; font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 100px; }
+
+  /* ── ADMISSION FORM ── */
+  .admission-section { background: var(--cream); }
+  .admission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+  .info-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .info-item h5 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
+  .info-item p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+  .admission-form { background: var(--white); border-radius: 20px; padding: 2.5rem; border: 1px solid var(--border); box-shadow: 0 10px 40px rgba(10,22,40,0.06); }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-mid); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text-dark); background: var(--cream); transition: border-color 0.2s; outline: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); background: white; }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .btn-submit { width: 100%; padding: 14px; background: var(--navy); color: var(--gold-light); border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-top: 0.5rem; }
+  .btn-submit:hover { background: var(--navy-light); transform: translateY(-1px); }
+
+  /* ── NOTICES ── */
+  .notices-section { background: var(--white); }
+  .notices-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; margin-top: 3rem; }
+  .notice-list { display: flex; flex-direction: column; gap: 1rem; }
+  .notice-item { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.25rem; background: var(--cream); border-radius: 12px; border: 1px solid var(--border); border-left-width: 4px; border-left-color: var(--gold); transition: all 0.2s; }
+  .notice-item:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(10,22,40,0.06); }
+  .notice-date { background: var(--navy); color: var(--gold-light); border-radius: 8px; padding: 8px 10px; text-align: center; min-width: 50px; flex-shrink: 0; }
+  .notice-day { font-size: 1.2rem; font-weight: 700; display: block; }
+  .notice-month { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .notice-info h5 { font-size: 0.92rem; font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+  .notice-info p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+  .notice-tag { display: inline-block; margin-top: 0.5rem; font-size: 0.7rem; font-weight: 600; padding: 2px 10px; border-radius: 100px; }
+  .tag-event { background: #d4edda; color: #155724; }
+  .tag-exam { background: #f8d7da; color: #721c24; }
+  .tag-holiday { background: #fff3cd; color: #856404; }
+  .tag-sports { background: #cce5ff; color: #004085; }
+  .event-card { background: var(--navy); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; color: white; }
+  .event-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.75rem; color: var(--gold-light); }
+  .event-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .event-row { display: flex; gap: 0.75rem; align-items: center; }
+  .event-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .event-row p { font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+  .event-row strong { color: white; font-size: 0.85rem; display: block; margin-bottom: 2px; }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--navy); }
+  .contact-section .section-title { color: white; }
+  .contact-section .section-tag { background: rgba(201,168,76,0.15); color: var(--gold-light); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+  .contact-detail { display: flex; gap: 1rem; margin-bottom: 1.5rem; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.08); }
+  .contact-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(201,168,76,0.15); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .contact-detail h5 { font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.5); margin-bottom: 0.25rem; }
+  .contact-detail p { font-size: 0.9rem; color: white; }
+  .whatsapp-btn { display: flex; align-items: center; gap: 10px; background: #25D366; color: white; padding: 14px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s; margin-top: 2rem; width: fit-content; }
+  .whatsapp-btn:hover { background: #1da851; transform: translateY(-1px); }
+  .whatsapp-btn svg { width: 22px; height: 22px; }
+  .contact-map { background: rgba(255,255,255,0.04); border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; min-height: 300px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; }
+  .contact-map p { color: rgba(255,255,255,0.4); font-size: 0.9rem; }
+
+  /* ── PORTAL ── */
+  .portal-section { background: var(--cream); }
+  .portal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .portal-card { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); transition: all 0.3s; }
+  .portal-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(10,22,40,0.1); }
+  .portal-card-head { padding: 1.5rem; display: flex; align-items: center; gap: 12px; }
+  .portal-card:nth-child(1) .portal-card-head { background: #eef2ff; }
+  .portal-card:nth-child(2) .portal-card-head { background: #f0fdf4; }
+  .portal-card:nth-child(3) .portal-card-head { background: #fffbeb; }
+  .portal-card-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .portal-card:nth-child(1) .portal-card-icon { background: #c7d2fe; }
+  .portal-card:nth-child(2) .portal-card-icon { background: #bbf7d0; }
+  .portal-card:nth-child(3) .portal-card-icon { background: #fde68a; }
+  .portal-card-head h4 { font-size: 0.95rem; font-weight: 600; color: var(--navy); }
+  .portal-card-head p { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .portal-features { padding: 1.25rem 1.5rem; background: white; }
+  .portal-feature-item { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.83rem; color: var(--text-mid); }
+  .portal-feature-item:last-child { border-bottom: none; }
+  .portal-feature-item::before { content: '✓'; width: 18px; height: 18px; border-radius: 50%; background: #d4edda; color: #155724; display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); color: rgba(255,255,255,0.6); padding: 4rem 2rem 2rem; border-top: 1px solid rgba(201,168,76,0.15); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+  .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: white; margin-bottom: 0.75rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 240px; }
+  .footer-col h4 { color: white; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .footer-col a { display: block; font-size: 0.83rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 0.6rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; font-size: 0.8rem; }
+  .footer-bottom a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-inner > * { animation: fadeInUp 0.8s ease-out both; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .plans-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    .plan-card.featured { transform: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .teachers-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+    .portal-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .notices-grid { grid-template-columns: 1fr; }
+    .admission-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 60px 1rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .teachers-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="crest">DB</div>
+    Don Bosco Matric Hr. Sec. School
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="#notices">Notices</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#admission" class="nav-cta">Apply Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Est. 1985 — Excellence in Education</div>
+      <h1>Nurturing <span>Brilliant</span> Minds for Tomorrow</h1>
+      <p class="hero-desc">Don Bosco Matric Hr. Sec. School is committed to holistic education — developing academic excellence, moral character, and creative thinking in every student from kindergarten through grade 12.</p>
+      <div class="hero-actions">
+        <a href="#admission" class="btn-primary">Apply for Admission</a>
+        <a href="#about" class="btn-outline">Explore Our School</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">3,200+</div><div class="stat-label">Enrolled Students</div></div>
+        <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Board Pass Rate</div></div>
+        <div class="stat-item"><div class="stat-num">120+</div><div class="stat-label">Qualified Faculty</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="school-card">
+        <div class="school-card-header">
+          <div class="school-avatar">DB</div>
+          <div class="school-info"><h4>Dashboard</h4><p>Academic Year 2024–25</p></div>
+          <div class="status-pill"><span class="dot"></span> Classes in Session</div>
+        </div>
+        <div class="school-metric"><div><div class="school-metric-label">Overall Attendance</div><div class="metric-bar"><div class="metric-fill" style="width:92%"></div></div></div><div class="school-metric-val">92%</div></div>
+        <div class="school-metric"><div><div class="school-metric-label">Avg. Academic Score</div><div class="metric-bar"><div class="metric-fill" style="width:86%"></div></div></div><div class="school-metric-val">86%</div></div>
+        <div class="school-metric"><div><div class="school-metric-label">Parent Satisfaction</div><div class="metric-bar"><div class="metric-fill" style="width:97%"></div></div></div><div class="school-metric-val">97%</div></div>
+        <div class="school-metric"><div><div class="school-metric-label">Extracurricular Participation</div><div class="metric-bar"><div class="metric-fill" style="width:78%"></div></div></div><div class="school-metric-val">78%</div></div>
+        <div class="card-announcement">
+          🏆 National Science Olympiad Winners 2024
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans-section" id="packages">
+  <div class="container">
+    <div class="plans-header">
+      <div class="section-tag">Website Plans</div>
+      <h2 class="section-title">Choose Your School Website Package</h2>
+      <p class="section-desc">From a clean informational site to a full-featured student portal — we have a solution for every institution size and need.</p>
+    </div>
+    <div class="plans-grid">
+
+      <!-- BASIC -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-badge">Starter</div>
+          <div class="plan-name">Basic School Website</div>
+          <div class="plan-tagline">Perfect for small schools establishing their first digital presence with all essential information.</div>
+        </div>
+        <div class="plan-features">
+          <div class="feature-item"><div class="feature-icon">🏠</div><div class="feature-content"><h5>Home Page</h5><p>A welcoming landing page showcasing your school's identity, motto, and highlights. Features a hero banner with an engaging headline, quick navigation to key sections, and a brief welcome message from the principal. Designed to make a strong first impression on every visitor.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">📖</div><div class="feature-content"><h5>About Page</h5><p>A dedicated page presenting your school's history, vision, mission, and core values. Includes details about the curriculum, management structure, and achievements over the years. Helps parents and students understand what makes your institution unique and trustworthy.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">🖼️</div><div class="feature-content"><h5>Gallery</h5><p>A beautifully organized photo gallery capturing events, classrooms, sports days, cultural fests, and campus life. Grouped into albums by category or year for easy browsing. Lets prospective parents visualize the school environment and the vibrant student community.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">📬</div><div class="feature-content"><h5>Contact Page</h5><p>A structured contact page with your school's address, phone numbers, email IDs, and an embedded Google Map. Includes a simple inquiry form so visitors can send questions directly to the office. Separate contact details for admissions, transport, and administration are also listed.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">📝</div><div class="feature-content"><h5>Admission Form</h5><p>An easy-to-fill digital admission enquiry form collecting student name, date of birth, grade applying for, parent contact details, and any special requirements. Submissions are automatically emailed to the admissions office. Reduces paperwork and speeds up the initial inquiry process significantly.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">📱</div><div class="feature-content"><h5>Responsive Design</h5><p>The entire website is optimized to display perfectly across all screen sizes — from large desktop monitors to tablets and smartphones. Fluid layouts, touch-friendly navigation, and fast loading times ensure an excellent experience for every visitor. No separate mobile site is needed.</p></div></div>
+        </div>
+        <div class="plan-footer"><a href="#contact" class="btn-plan">Get Started →</a></div>
+      </div>
+
+      <!-- PROFESSIONAL -->
+      <div class="plan-card featured">
+        <div class="plan-header">
+          <div class="plan-badge">⭐ Most Popular</div>
+          <div class="plan-name">Professional School Website</div>
+          <div class="plan-tagline">A dynamic, content-rich website for mid-size schools with a strong online identity and active community engagement.</div>
+        </div>
+        <div class="plan-features">
+          <div class="feature-item"><div class="feature-icon">✨</div><div class="feature-content"><h5>Modern UI Design</h5><p>A sleek, custom-designed interface using the latest design trends — smooth animations, layered typography, refined color palettes, and engaging visual hierarchy. Every page is crafted to reflect the prestige and personality of your institution. Far beyond generic templates — it's a design built exclusively for you.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">⚙️</div><div class="feature-content"><h5>CMS / Admin Panel</h5><p>A powerful Content Management System lets your staff update text, images, dates, and notices without any coding knowledge. Manage every page through a clean admin dashboard using a simple login. Role-based access ensures only authorized staff can edit sensitive sections.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">📢</div><div class="feature-content"><h5>Dynamic Notices & Events</h5><p>Post time-sensitive announcements, exam schedules, holiday notices, and upcoming events in real time directly from the admin panel. Notices are timestamped, categorized, and automatically archived after the event date. Students and parents always find the latest updates without confusion or delay.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">🖼️</div><div class="feature-content"><h5>Advanced Gallery</h5><p>A lightbox-enabled photo and video gallery with album-wise organization, category filters, and search functionality. Admin can upload media directly from the dashboard without FTP access. Displays high-resolution images efficiently with lazy loading to keep page speeds fast.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">👨‍🏫</div><div class="feature-content"><h5>Teacher Profiles</h5><p>Individual profile pages for each faculty member showing their photo, academic qualifications, years of experience, subjects taught, and awards or publications. Builds institutional credibility and helps parents identify and connect with the right teachers. Profiles are managed directly from the admin panel.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">🔍</div><div class="feature-content"><h5>SEO Optimized</h5><p>Every page is built with search engine best practices — proper meta tags, structured headings, keyword-rich content, fast load times, and mobile-first indexing compliance. Your school appears prominently when parents search for schools in your area. Includes Google Search Console and Analytics integration.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">💬</div><div class="feature-content"><h5>WhatsApp Integration</h5><p>A floating WhatsApp chat button lets parents and students instantly connect with your admissions or support team. Pre-filled message templates reduce friction and improve response speed. WhatsApp links can also be added to the contact page and individual department listings.</p></div></div>
+        </div>
+        <div class="plan-footer"><a href="#contact" class="btn-plan">Get Started →</a></div>
+      </div>
+
+      <!-- ADVANCED -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-badge">Enterprise</div>
+          <div class="plan-name">Advanced School Portal</div>
+          <div class="plan-tagline">A full-fledged ERP-powered school portal for large institutions managing thousands of students daily.</div>
+        </div>
+        <div class="plan-features">
+          <div class="feature-item"><div class="feature-icon">🔐</div><div class="feature-content"><h5>Student Login Portal</h5><p>Each student receives a unique login with personalized dashboard showing their timetable, assignments, results, and notices. Secure authentication with password reset via email or SMS. Students can download admit cards, certificates, and view their entire academic history from one place.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">📅</div><div class="feature-content"><h5>Attendance Management</h5><p>Teachers mark daily attendance digitally from any device, with automatic SMS or push notifications sent to parents for absences. View monthly attendance reports, identify students with low attendance, and flag them for follow-up. Attendance data is also used for performance correlation analysis.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">📊</div><div class="feature-content"><h5>Results & Grade Management</h5><p>Enter, manage, and publish exam results through a secure admin interface with automatic grade calculation, rank generation, and report card creation. Parents and students receive instant notifications when results are published. Cumulative academic performance graphs help track progress over time.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">💰</div><div class="feature-content"><h5>Fee Management System</h5><p>Track fee collection, outstanding dues, installment schedules, and generate digital receipts for every transaction. Online payment gateway integration (UPI, cards, net banking) lets parents pay without visiting the school. Automated fee reminders are sent via SMS and WhatsApp before due dates.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">👨‍👩‍👧</div><div class="feature-content"><h5>Parent Dashboard</h5><p>Parents get their own secure login to view their child's attendance, marks, fee status, homework, notices, and communications in real time. The dashboard is designed for ease of use even for non-tech-savvy users. Multiple children from the same family can be linked to a single parent account.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">🔔</div><div class="feature-content"><h5>Smart Notifications</h5><p>A unified notification system sends real-time alerts via SMS, email, WhatsApp, and in-app push notifications for attendance, results, fee dues, events, and emergencies. Admins can send targeted messages to specific grades, sections, or individual students and parents. All communication is logged for accountability.</p></div></div>
+        </div>
+        <div class="plan-footer"><a href="#contact" class="btn-plan">Get Started →</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-card"><div class="about-card-icon">🏆</div><h4>Award-Winning School</h4><p>Recognized by the State Education Board for academic excellence and innovative teaching methods for 5 consecutive years.</p></div>
+        <div class="about-card"><div class="about-card-icon">🌱</div><h4>Holistic Development</h4><p>Beyond academics — sports, arts, debate, robotics, and community service programs for every student's full potential.</p></div>
+        <div class="about-card"><div class="about-card-icon">💻</div><h4>Smart Classrooms</h4><p>All classrooms equipped with interactive digital boards, high-speed internet, and modern lab facilities for 21st-century learning.</p></div>
+        <div class="about-card"><div class="about-card-icon">❤️</div><h4>Safe & Inclusive</h4><p>A zero-tolerance anti-bullying policy, trained counselors, and an inclusive environment welcoming students of all backgrounds.</p></div>
+      </div>
+      <div class="about-content">
+        <div class="section-tag">About Don Bosco</div>
+        <h2 class="section-title">Four Decades of Shaping Future Leaders</h2>
+        <p class="section-desc">Founded in 1985, Don Bosco Matric Hr. Sec. School has grown from a small community school into one of the region's most respected institutions with over 3,200 students and 120 faculty members across grades KG to XII.</p>
+        <div class="values-list">
+          <div class="value-item"><div class="value-num">01</div><div><h5>Academic Rigor with Compassion</h5><p>We set high academic standards while ensuring every student receives the individual attention and support needed to succeed at their own pace.</p></div></div>
+          <div class="value-item"><div class="value-num">02</div><div><h5>Technology-Integrated Learning</h5><p>Our smart classrooms, coding labs, and digital resource libraries prepare students for a technology-driven world from an early age.</p></div></div>
+          <div class="value-item"><div class="value-num">03</div><div><h5>Community & Character Building</h5><p>Regular social responsibility programs, cultural exchange events, and leadership initiatives help students develop empathy, integrity, and civic values.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="gallery-header">
+      <div>
+        <div class="section-tag">Photo Gallery</div>
+        <h2 class="section-title">Life at Don Bosco</h2>
+        <p class="section-desc">Glimpses of our vibrant campus, events, and student achievements.</p>
+      </div>
+      <a href="#" class="btn-outline">View All Photos</a>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(201,168,76,0.2))"><div class="gallery-placeholder"><div class="gallery-icon">🎨</div><div class="gallery-label">Annual Cultural Fest 2024</div></div><div class="gallery-overlay"><span>View Album</span></div></div>
+      <div class="gallery-item" style="background:rgba(37,99,235,0.15)"><div class="gallery-placeholder"><div class="gallery-icon">⚽</div><div class="gallery-label">Inter-School Sports Meet</div></div><div class="gallery-overlay"><span>View Album</span></div></div>
+      <div class="gallery-item" style="background:rgba(201,168,76,0.15)"><div class="gallery-placeholder"><div class="gallery-icon">🔬</div><div class="gallery-label">Science Exhibition</div></div><div class="gallery-overlay"><span>View Album</span></div></div>
+      <div class="gallery-item" style="background:rgba(16,185,129,0.12)"><div class="gallery-placeholder"><div class="gallery-icon">🎓</div><div class="gallery-label">Graduation Day 2024</div></div><div class="gallery-overlay"><span>View Album</span></div></div>
+      <div class="gallery-item" style="background:rgba(139,92,246,0.12)"><div class="gallery-placeholder"><div class="gallery-icon">🤖</div><div class="gallery-label">Robotics Club Showcase</div></div><div class="gallery-overlay"><span>View Album</span></div></div>
+      <div class="gallery-item" style="background:rgba(239,68,68,0.1)"><div class="gallery-placeholder"><div class="gallery-icon">🎭</div><div class="gallery-label">Drama & Performing Arts</div></div><div class="gallery-overlay"><span>View Album</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section class="teachers-section" id="teachers">
+  <div class="container">
+    <div>
+      <div class="section-tag">Our Faculty</div>
+      <h2 class="section-title">Meet Our Dedicated Teachers</h2>
+      <p class="section-desc">Experienced, passionate educators committed to inspiring every learner.</p>
+    </div>
+    <div class="teachers-grid">
+      <div class="teacher-card"><div class="teacher-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">SR</div><div class="teacher-name">Dr. Sonal Rao</div><div class="teacher-subject">Mathematics & Science</div><div class="teacher-exp">18 Yrs Experience</div></div>
+      <div class="teacher-card"><div class="teacher-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">AK</div><div class="teacher-name">Mr. Arjun Kumar</div><div class="teacher-subject">English Literature</div><div class="teacher-exp">12 Yrs Experience</div></div>
+      <div class="teacher-card"><div class="teacher-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">PM</div><div class="teacher-name">Ms. Priya Mehta</div><div class="teacher-subject">History & Social Studies</div><div class="teacher-exp">9 Yrs Experience</div></div>
+      <div class="teacher-card"><div class="teacher-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">RN</div><div class="teacher-name">Mr. Rahul Nair</div><div class="teacher-subject">Computer Science</div><div class="teacher-exp">14 Yrs Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICES & EVENTS -->
+<section class="notices-section" id="notices">
+  <div class="container">
+    <div class="section-tag">Updates</div>
+    <h2 class="section-title">Notices & Upcoming Events</h2>
+    <p class="section-desc">Stay informed with the latest school announcements, exam schedules, and upcoming events.</p>
+    <div class="notices-grid">
+      <div class="notice-list">
+        <div class="notice-item">
+          <div class="notice-date"><span class="notice-day">15</span><span class="notice-month">Jun</span></div>
+          <div class="notice-info"><h5>Annual Science Fair Registration Open</h5><p>Students from grades 6–12 are invited to register for the Annual Science Fair 2025. Teams of 2–4 members can participate with original project ideas across biology, physics, chemistry, and environmental science.</p><span class="notice-tag tag-event">Event</span></div>
+        </div>
+        <div class="notice-item">
+          <div class="notice-date"><span class="notice-day">20</span><span class="notice-month">Jun</span></div>
+          <div class="notice-info"><h5>Mid-Term Examination Schedule Released</h5><p>The mid-term examination timetable for classes 1–12 has been published on the school portal. Parents are requested to ensure students access their individual timetables through the student login. Hall tickets will be distributed on June 18th.</p><span class="notice-tag tag-exam">Exam</span></div>
+        </div>
+        <div class="notice-item">
+          <div class="notice-date"><span class="notice-day">29</span><span class="notice-month">Jun</span></div>
+          <div class="notice-info"><h5>School Closed — Eid al-Adha Holiday</h5><p>The school will remain closed on June 29, 2025, on account of Eid al-Adha. Classes will resume on July 1st. Any queries may be directed to the administrative office during regular working hours.</p><span class="notice-tag tag-holiday">Holiday</span></div>
+        </div>
+        <div class="notice-item">
+          <div class="notice-date"><span class="notice-day">05</span><span class="notice-month">Jul</span></div>
+          <div class="notice-info"><h5>Inter-House Athletics Championship 2025</h5><p>The annual Inter-House Athletics Championship will be held on July 5th. All students in track and field events must submit entry forms to the Physical Education department by June 28th.</p><span class="notice-tag tag-sports">Sports</span></div>
+        </div>
+      </div>
+      <div class="events-sidebar">
+        <div class="event-card">
+          <h4>📅 Upcoming Events — July 2025</h4>
+          <div class="event-list">
+            <div class="event-row"><div class="event-dot"></div><div><strong>Parent-Teacher Meeting</strong><p>Jul 8 · All Grades · 10 AM – 1 PM</p></div></div>
+            <div class="event-row"><div class="event-dot"></div><div><strong>Inter-School Debate Competition</strong><p>Jul 12 · Grades 9–12 · Auditorium</p></div></div>
+            <div class="event-row"><div class="event-dot"></div><div><strong>Independence Day Celebration</strong><p>Aug 15 · All Students · School Ground</p></div></div>
+            <div class="event-row"><div class="event-dot"></div><div><strong>Music & Drama Festival</strong><p>Aug 22–23 · Open to Public · 5 PM</p></div></div>
+            <div class="event-row"><div class="event-dot"></div><div><strong>Grade 12 Pre-Board Exams</strong><p>Sep 1–12 · Grade 12 only · 9 AM</p></div></div>
+          </div>
+        </div>
+        <div style="background:var(--gold);border-radius:16px;padding:1.5rem;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem">📲</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem">Get Instant Alerts</div>
+          <div style="font-size:0.82rem;color:rgba(10,22,40,0.7);margin-bottom:1rem">Subscribe to receive all school notices directly via WhatsApp & SMS</div>
+          <a href="#" style="display:block;background:var(--navy);color:var(--gold-light);padding:10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.88rem">Subscribe Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAL PREVIEW -->
+<section class="portal-section" id="portal">
+  <div class="container">
+    <div class="section-tag">Student Portal</div>
+    <h2 class="section-title">Powerful Tools for Students, Parents & Staff</h2>
+    <p class="section-desc">Our advanced portal keeps everyone connected and informed — from attendance to fee payments, all in one place.</p>
+    <div class="portal-grid">
+      <div class="portal-card">
+        <div class="portal-card-head"><div class="portal-card-icon">🎓</div><div><h4>Student Dashboard</h4><p>Personalized academic hub</p></div></div>
+        <div class="portal-features">
+          <div class="portal-feature-item">View timetable and daily class schedule</div>
+          <div class="portal-feature-item">Access exam results and grade reports</div>
+          <div class="portal-feature-item">Download admit cards and certificates</div>
+          <div class="portal-feature-item">Submit assignments and view feedback</div>
+          <div class="portal-feature-item">Track attendance record by subject</div>
+        </div>
+      </div>
+      <div class="portal-card">
+        <div class="portal-card-head"><div class="portal-card-icon">👨‍👩‍👧</div><div><h4>Parent Dashboard</h4><p>Real-time child monitoring</p></div></div>
+        <div class="portal-features">
+          <div class="portal-feature-item">View child's daily attendance status</div>
+          <div class="portal-feature-item">Receive instant absence notifications</div>
+          <div class="portal-feature-item">Monitor academic performance trends</div>
+          <div class="portal-feature-item">Pay school fees online securely</div>
+          <div class="portal-feature-item">Communicate with teachers directly</div>
+        </div>
+      </div>
+      <div class="portal-card">
+        <div class="portal-card-head"><div class="portal-card-icon">👩‍💼</div><div><h4>Admin Panel</h4><p>Complete school management</p></div></div>
+        <div class="portal-features">
+          <div class="portal-feature-item">Manage student and teacher records</div>
+          <div class="portal-feature-item">Generate fee and attendance reports</div>
+          <div class="portal-feature-item">Publish notices and event updates</div>
+          <div class="portal-feature-item">Send bulk SMS and WhatsApp alerts</div>
+          <div class="portal-feature-item">Access analytics and data dashboards</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION FORM -->
+<section class="admission-section" id="admission">
+  <div class="container">
+    <div class="admission-grid">
+      <div class="admission-info">
+        <div class="section-tag">Admissions 2025–26</div>
+        <h2 class="section-title">Begin Your Child's Journey with Us</h2>
+        <p class="section-desc">Admissions are now open for 2025–26. Fill out the enquiry form and our team will contact you within 24 hours.</p>
+        <div style="margin-top:2rem">
+          <div class="info-item"><div class="info-icon">📋</div><div><h5>Eligibility Criteria</h5><p>Students seeking admission to KG must be at least 3.5 years old by June 1st. For higher classes, the student's most recent report card and transfer certificate are required along with the application.</p></div></div>
+          <div class="info-item"><div class="info-icon">📅</div><div><h5>Application Deadline</h5><p>Applications for 2025–26 will be accepted until July 31, 2025. Early applicants will receive priority consideration. Shortlisted students will be invited for an interaction session in August.</p></div></div>
+          <div class="info-item"><div class="info-icon">📄</div><div><h5>Documents Required</h5><p>Birth certificate, previous year report cards, Aadhaar card, 4 passport photos, address proof, and transfer certificate from the previous school. All documents must be self-attested copies.</p></div></div>
+          <div class="info-item"><div class="info-icon">💳</div><div><h5>Registration Fee</h5><p>A non-refundable registration fee of ₹500 is payable at the time of application. It can be paid online via UPI, debit/credit card, or in cash at the school accounts office during working hours.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="admission-form">
+          <div class="form-title">📝 Admission Enquiry Form</div>
+          <div class="form-row">
+            <div class="form-group"><label>Student First Name *</label><input type="text" placeholder="Enter first name"></div>
+            <div class="form-group"><label>Student Last Name *</label><input type="text" placeholder="Enter last name"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Date of Birth *</label><input type="date"></div>
+            <div class="form-group"><label>Gender *</label><select><option>Select Gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+          </div>
+          <div class="form-group"><label>Grade Applying For *</label><select><option>Select Grade</option><option>KG / Pre-Primary</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
+          <div class="form-row">
+            <div class="form-group"><label>Parent / Guardian Name *</label><input type="text" placeholder="Full name"></div>
+            <div class="form-group"><label>Relationship *</label><select><option>Select</option><option>Father</option><option>Mother</option><option>Guardian</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Mobile Number *</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+            <div class="form-group"><label>Email Address</label><input type="email" placeholder="parent@email.com"></div>
+          </div>
+          <div class="form-group"><label>Previous School (if applicable)</label><input type="text" placeholder="Name of previous school"></div>
+          <div class="form-group"><label>Additional Notes or Questions</label><textarea placeholder="Any special requirements, questions, or information you'd like us to know..."></textarea></div>
+          <button class="btn-submit" onclick="alert('Thank you! Your application has been submitted. Our admissions team will contact you within 24 hours.')">Submit Enquiry →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-tag">Contact Us</div>
+    <h2 class="section-title">We'd Love to Hear from You</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-detail"><div class="contact-icon">📍</div><div><h5>Our Address</h5><p>42, Knowledge Park, Velachery Main Road, Chennai — 600 042, Tamil Nadu, India</p></div></div>
+        <div class="contact-detail"><div class="contact-icon">📞</div><div><h5>Phone Numbers</h5><p>Main Office: +91 44 2345 6789<br>Admissions: +91 98400 12345</p></div></div>
+        <div class="contact-detail"><div class="contact-icon">✉️</div><div><h5>Email Addresses</h5><p>info@donbosco.edu.in<br>admissions@donbosco.edu.in</p></div></div>
+        <div class="contact-detail"><div class="contact-icon">🕐</div><div><h5>Office Hours</h5><p>Monday – Friday: 8:00 AM – 4:30 PM<br>Saturday: 9:00 AM – 1:00 PM</p></div></div>
+        <a href="https://wa.me/919840012345" class="whatsapp-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.122 1.528 5.855L0 24l6.335-1.508A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.9 0-3.673-.507-5.198-1.393l-.373-.22-3.762.896.939-3.648-.243-.388A9.818 9.818 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182c5.425 0 9.818 4.393 9.818 9.818 0 5.425-4.393 9.818-9.818 9.818z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="contact-map">
+        <div style="font-size:3rem">🗺️</div>
+        <p>Interactive Map — Don Bosco Matric Hr. Sec. School</p>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.3)">42, Knowledge Park, Velachery, Chennai</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Don Bosco Matric Hr. Sec. School</h3>
+      <p>Nurturing brilliant minds and shaping responsible citizens since 1985. Where every student's potential is celebrated and every dream is encouraged.</p>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#gallery">Gallery</a><a href="#teachers">Faculty</a><a href="#notices">Notices</a></div>
+    <div class="footer-col"><h4>Academics</h4><a href="#">Curriculum</a><a href="#">Timetable</a><a href="#">Exam Schedule</a><a href="#">Results</a><a href="#">Achievements</a></div>
+    <div class="footer-col"><h4>Connect</h4><a href="#admission">Admissions</a><a href="#contact">Contact Us</a><a href="#">Student Login</a><a href="#">Parent Portal</a><a href="#">Staff Login</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Don Bosco Matric Hr. Sec. School. All rights reserved.</span>
+    <span>Designed with ❤️ for education · <a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+    });
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, {threshold:0.1});
+  document.querySelectorAll('.plan-card,.about-card,.teacher-card,.notice-item,.portal-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
